@@ -1,0 +1,172 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test:
+    name: Analyze and unit test (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      - run: flutter pub get
+        working-directory: example
+      - run: dart format --output=none --set-exit-if-changed lib test example/lib example/integration_test
+      - run: flutter analyze
+      - run: flutter test
+
+  oldest:
+    name: Oldest supported Flutter (3.35)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: 3.35.7
+          channel: stable
+          cache: true
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - run: flutter pub get
+      - run: flutter test
+      - name: Regenerate the example's Android project with this Flutter, then build it
+        run: |
+          rm -rf example/android
+          flutter create --platforms=android --org io.github.developerashkan example
+          cd example && flutter build apk --debug
+
+  windows:
+    name: Windows integration (switches to Persian)
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - name: Enable a Persian keyboard
+        shell: pwsh
+        run: |
+          $list = Get-WinUserLanguageList
+          $list.Add('fa-IR')
+          Set-WinUserLanguageList $list -Force
+          Get-WinUserLanguageList | Format-Table LanguageTag, InputMethodTips
+      - run: flutter test integration_test -d windows --dart-define=KL_SECOND=fa
+        working-directory: example
+
+  macos:
+    name: macOS integration (switches to Persian)
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - name: Enable a Persian keyboard
+        run: swift tool/ci/enable_macos_input_source.swift com.apple.keylayout.Persian-ISIRI2901
+      - run: flutter test integration_test -d macos --dart-define=KL_SECOND=fa
+        working-directory: example
+
+  ios:
+    name: iOS simulator integration (Arabic keyboard on focus)
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - run: bash ../tool/ci/ios_simulator.sh "$PWD/build/ios-shots"
+        working-directory: example
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ios-simulator-screenshots
+          path: example/build/ios-shots
+
+  linux:
+    name: Linux integration (IBus, switches to Persian)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - name: Install the Linux toolchain and IBus
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y clang cmake ninja-build pkg-config libgtk-3-dev xvfb \
+            ibus dbus-x11 dconf-service dconf-cli
+      - run: dbus-run-session -- bash ../tool/ci/linux_ibus.sh
+        working-directory: example
+
+  android:
+    name: Android emulator integration
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - run: flutter pub get
+        working-directory: example
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          disable-animations: true
+          working-directory: example
+          script: flutter test integration_test -d emulator-5554
+
+  web:
+    name: Web build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - run: flutter build web
+        working-directory: example
+      - run: flutter build web --wasm
+        working-directory: example
+
+  pana:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - run: dart pub global activate pana
+      - name: Score package
+        run: dart pub global run pana --no-warning --exit-code-threshold 10 .
