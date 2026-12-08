@@ -1,7 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
-import 'package:keyboard_language/keyboard_language.dart';
+import 'package:keyboard_locale/keyboard_locale.dart';
 
 import 'theme.dart';
 
@@ -12,7 +12,7 @@ class ExampleApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => MaterialApp(
-    title: 'keyboard_language',
+    title: 'keyboard_locale',
     debugShowCheckedModeBanner: false,
     theme: buildTheme(Brightness.light),
     darkTheme: buildTheme(Brightness.dark),
@@ -99,7 +99,7 @@ class _FormPageState extends State<FormPage> {
                 Space.xxl,
               ),
               children: [
-                Text('keyboard_language', style: theme.textTheme.labelSmall),
+                Text('keyboard_locale', style: theme.textTheme.labelSmall),
                 const SizedBox(height: Space.xs),
                 Text(
                   'Each field types in its own language.',

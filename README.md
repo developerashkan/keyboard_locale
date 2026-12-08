@@ -1,12 +1,12 @@
-# keyboard_language
+# keyboard_locale
 
 **Give each Flutter text field its own keyboard language.** Tap the Persian field and the Persian keyboard comes up; tap the email field and it's English again. This plugin also reads the active keyboard language and reports when the user switches it, so a field can turn right-to-left when the keyboard is Arabic, Persian or Hebrew. It has native code for Android, iOS, Windows, macOS and Linux.
 
-[![pub package](https://img.shields.io/pub/v/keyboard_language.svg)](https://pub.dev/packages/keyboard_language)
-[![CI](https://github.com/developerashkan/keyboard_language/actions/workflows/ci.yml/badge.svg)](https://github.com/developerashkan/keyboard_language/actions/workflows/ci.yml)
+[![pub package](https://img.shields.io/pub/v/keyboard_locale.svg)](https://pub.dev/packages/keyboard_locale)
+[![CI](https://github.com/developerashkan/keyboard_locale/actions/workflows/ci.yml/badge.svg)](https://github.com/developerashkan/keyboard_locale/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-171717.svg)](LICENSE)
 
-![A bilingual form on Windows. Focusing the Persian field switches the keyboard to Persian and the status line turns to "fa-IR, right to left"; focusing the English field switches back.](https://raw.githubusercontent.com/developerashkan/keyboard_language/main/doc/hero.gif)
+![A bilingual form on Windows. Focusing the Persian field switches the keyboard to Persian and the status line turns to "fa-IR, right to left"; focusing the English field switches back.](https://raw.githubusercontent.com/developerashkan/keyboard_locale/main/doc/hero.gif)
 
 *The example app on Windows, typed with real keystrokes. The Persian field gets Persian letters from the same keys that type English in the next field, and the note field turns right to left while the keyboard is Persian.*
 
@@ -17,18 +17,18 @@ Flutter has no API for the keyboard language. Two of its most upvoted text-input
 - [flutter/flutter#25841](https://github.com/flutter/flutter/issues/25841), *Add a way to detect keyboard language* (2018). People need it to make a field right-to-left when the user types Arabic, whatever the app's locale is.
 - [flutter/flutter#99606](https://github.com/flutter/flutter/issues/99606), *Ability to change the keyboard language programmatically* (2022). Vocabulary apps, bilingual forms and kiosks need each field to open with the right keyboard.
 
-Native apps can do both. `keyboard_language` brings both to Flutter.
+Native apps can do both. `keyboard_locale` brings both to Flutter.
 
 ## Quick start
 
 ```sh
-flutter pub add keyboard_language
+flutter pub add keyboard_locale
 ```
 
 **A field with its own keyboard language**
 
 ```dart
-import 'package:keyboard_language/keyboard_language.dart';
+import 'package:keyboard_locale/keyboard_locale.dart';
 
 KeyboardLanguageField(
   language: 'fa',

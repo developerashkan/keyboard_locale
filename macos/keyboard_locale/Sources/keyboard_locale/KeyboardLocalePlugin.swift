@@ -5,17 +5,17 @@ import FlutterMacOS
 /// Reads, lists and selects keyboard input sources with the Text Input
 /// Sources (TIS) API, and reports changes from the distributed notification
 /// macOS posts when the selected input source changes.
-public class KeyboardLanguagePlugin: NSObject, FlutterPlugin, FlutterStreamHandler {
+public class KeyboardLocalePlugin: NSObject, FlutterPlugin, FlutterStreamHandler {
   private var sink: FlutterEventSink?
   private var lastKey: String?
   private var previousSourceID: String?
   private var observer: NSObjectProtocol?
 
   public static func register(with registrar: FlutterPluginRegistrar) {
-    let instance = KeyboardLanguagePlugin()
-    let channel = FlutterMethodChannel(name: "keyboard_language", binaryMessenger: registrar.messenger)
+    let instance = KeyboardLocalePlugin()
+    let channel = FlutterMethodChannel(name: "keyboard_locale", binaryMessenger: registrar.messenger)
     registrar.addMethodCallDelegate(instance, channel: channel)
-    let events = FlutterEventChannel(name: "keyboard_language/changes", binaryMessenger: registrar.messenger)
+    let events = FlutterEventChannel(name: "keyboard_locale/changes", binaryMessenger: registrar.messenger)
     events.setStreamHandler(instance)
   }
 
@@ -38,6 +38,9 @@ public class KeyboardLanguagePlugin: NSObject, FlutterPlugin, FlutterStreamHandl
       }
       let status = TISSelectInputSource(source)
       let now = Self.string(TISCopyCurrentKeyboardInputSource().takeRetainedValue(), kTISPropertyInputSourceID)
+      // macOS doesn't always post the change notification to the process
+      // that made the change.
+      emitIfChanged()
       result(status == noErr && now == id)
     case "reset":
       if let previous = previousSourceID,
@@ -46,6 +49,7 @@ public class KeyboardLanguagePlugin: NSObject, FlutterPlugin, FlutterStreamHandl
         _ = TISSelectInputSource(source)
       }
       previousSourceID = nil
+      emitIfChanged()
       result(nil)
     case "capabilities":
       result(["read": true, "listen": true, "available": true, "switching": "system", "backend": "tis"])

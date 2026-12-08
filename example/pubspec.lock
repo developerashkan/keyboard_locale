@@ -95,7 +95,7 @@ packages:
     description: flutter
     source: sdk
     version: "0.0.0"
-  keyboard_language:
+  keyboard_locale:
     dependency: "direct main"
     description:
       path: ".."

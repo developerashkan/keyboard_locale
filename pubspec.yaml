@@ -1,11 +1,11 @@
-name: keyboard_language
+name: keyboard_locale
 description: >-
   Read, watch and switch the keyboard (input) language from Flutter. Give each
   text field its own keyboard language on Android, iOS, Windows, macOS and
   Linux.
 version: 0.1.0
-repository: https://github.com/developerashkan/keyboard_language
-issue_tracker: https://github.com/developerashkan/keyboard_language/issues
+repository: https://github.com/developerashkan/keyboard_locale
+issue_tracker: https://github.com/developerashkan/keyboard_locale/issues
 topics:
   - keyboard
   - input
@@ -33,14 +33,14 @@ flutter:
   plugin:
     platforms:
       android:
-        package: io.github.developerashkan.keyboard_language
-        pluginClass: KeyboardLanguagePlugin
+        package: io.github.developerashkan.keyboard_locale
+        pluginClass: KeyboardLocalePlugin
       ios:
-        pluginClass: KeyboardLanguagePlugin
+        pluginClass: KeyboardLocalePlugin
       macos:
-        pluginClass: KeyboardLanguagePlugin
+        pluginClass: KeyboardLocalePlugin
       windows:
-        pluginClass: KeyboardLanguagePluginCApi
+        pluginClass: KeyboardLocalePluginCApi
       linux:
         dartPluginClass: KeyboardLanguageLinux
       web:

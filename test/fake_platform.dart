@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:keyboard_language/keyboard_language.dart';
+import 'package:keyboard_locale/keyboard_locale.dart';
 import 'package:plugin_platform_interface/plugin_platform_interface.dart';
 
 class FakePlatform extends KeyboardLanguagePlatform with MockPlatformInterfaceMixin {

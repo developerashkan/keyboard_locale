@@ -9,8 +9,8 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
-import 'package:keyboard_language/keyboard_language.dart';
-import 'package:keyboard_language_example/main.dart';
+import 'package:keyboard_locale/keyboard_locale.dart';
+import 'package:keyboard_locale_example/main.dart';
 
 const second = String.fromEnvironment('KL_SECOND');
 

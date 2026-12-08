@@ -5,8 +5,8 @@
 import FlutterMacOS
 import Foundation
 
-import keyboard_language
+import keyboard_locale
 
 func RegisterGeneratedPlugins(registry: FlutterPluginRegistry) {
-  KeyboardLanguagePlugin.register(with: registry.registrar(forPlugin: "KeyboardLanguagePlugin"))
+  KeyboardLocalePlugin.register(with: registry.registrar(forPlugin: "KeyboardLocalePlugin"))
 }

@@ -6,9 +6,9 @@
 
 #include "generated_plugin_registrant.h"
 
-#include <keyboard_language/keyboard_language_plugin_c_api.h>
+#include <keyboard_locale/keyboard_locale_plugin_c_api.h>
 
 void RegisterPlugins(flutter::PluginRegistry* registry) {
-  KeyboardLanguagePluginCApiRegisterWithRegistrar(
-      registry->GetRegistrarForPlugin("KeyboardLanguagePluginCApi"));
+  KeyboardLocalePluginCApiRegisterWithRegistrar(
+      registry->GetRegistrarForPlugin("KeyboardLocalePluginCApi"));
 }

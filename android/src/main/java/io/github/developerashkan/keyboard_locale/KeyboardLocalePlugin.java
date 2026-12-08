@@ -1,4 +1,4 @@
-package io.github.developerashkan.keyboard_language;
+package io.github.developerashkan.keyboard_locale;
 
 import android.content.Context;
 import android.database.ContentObserver;
@@ -33,7 +33,7 @@ import io.flutter.plugin.common.MethodChannel;
  * backstop while someone listens. Apps cannot switch the keyboard on Android; the Dart side uses
  * {@code TextField.hintLocales} (EditorInfo#hintLocales) instead.
  */
-public class KeyboardLanguagePlugin implements FlutterPlugin, MethodChannel.MethodCallHandler, EventChannel.StreamHandler {
+public class KeyboardLocalePlugin implements FlutterPlugin, MethodChannel.MethodCallHandler, EventChannel.StreamHandler {
   private static final long POLL_MS = 1000;
 
   private Context context;
@@ -58,9 +58,9 @@ public class KeyboardLanguagePlugin implements FlutterPlugin, MethodChannel.Meth
   public void onAttachedToEngine(@NonNull FlutterPluginBinding binding) {
     context = binding.getApplicationContext();
     imm = (InputMethodManager) context.getSystemService(Context.INPUT_METHOD_SERVICE);
-    methodChannel = new MethodChannel(binding.getBinaryMessenger(), "keyboard_language");
+    methodChannel = new MethodChannel(binding.getBinaryMessenger(), "keyboard_locale");
     methodChannel.setMethodCallHandler(this);
-    eventChannel = new EventChannel(binding.getBinaryMessenger(), "keyboard_language/changes");
+    eventChannel = new EventChannel(binding.getBinaryMessenger(), "keyboard_locale/changes");
     eventChannel.setStreamHandler(this);
   }
 
@@ -101,7 +101,7 @@ public class KeyboardLanguagePlugin implements FlutterPlugin, MethodChannel.Meth
           result.notImplemented();
       }
     } catch (RuntimeException e) {
-      result.error("keyboard_language", e.toString(), null);
+      result.error("keyboard_locale", e.toString(), null);
     }
   }
 

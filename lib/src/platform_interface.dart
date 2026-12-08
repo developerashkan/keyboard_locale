@@ -4,7 +4,7 @@ import 'package:plugin_platform_interface/plugin_platform_interface.dart';
 import 'capabilities.dart';
 import 'input_language.dart';
 
-/// The interface each platform implementation of `keyboard_language` provides.
+/// The interface each platform implementation of `keyboard_locale` provides.
 ///
 /// Apps use `KeyboardLanguage`; implement this only to add or replace a
 /// platform (or to fake one in tests).
@@ -50,10 +50,10 @@ abstract class KeyboardLanguagePlatform extends PlatformInterface {
 /// (Android, iOS, macOS, Windows).
 class MethodChannelKeyboardLanguage extends KeyboardLanguagePlatform {
   /// The method channel.
-  static const methodChannel = MethodChannel('keyboard_language');
+  static const methodChannel = MethodChannel('keyboard_locale');
 
   /// The event channel that reports changes.
-  static const eventChannel = EventChannel('keyboard_language/changes');
+  static const eventChannel = EventChannel('keyboard_locale/changes');
 
   Stream<InputLanguage?>? _changes;
 

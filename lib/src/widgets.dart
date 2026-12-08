@@ -4,7 +4,7 @@ import 'package:flutter/widgets.dart';
 
 import 'capabilities.dart';
 import 'input_language.dart';
-import 'keyboard_language.dart';
+import 'keyboard_locale.dart';
 
 /// Builds a text field that has its own keyboard language.
 ///

@@ -10,17 +10,17 @@ import UIKit
 /// if the user has it enabled. That is the documented way for an app to pick
 /// a keyboard language for a text view; Flutter's view doesn't override it,
 /// so this plugin adds the override to that class.
-public class KeyboardLanguagePlugin: NSObject, FlutterPlugin, FlutterStreamHandler {
+public class KeyboardLocalePlugin: NSObject, FlutterPlugin, FlutterStreamHandler {
   private var sink: FlutterEventSink?
   /// The language last sent to Dart; nil before the first event.
   private var lastKey: String?
   private var lastKnown: UITextInputMode?
 
   public static func register(with registrar: FlutterPluginRegistrar) {
-    let instance = KeyboardLanguagePlugin()
-    let channel = FlutterMethodChannel(name: "keyboard_language", binaryMessenger: registrar.messenger())
+    let instance = KeyboardLocalePlugin()
+    let channel = FlutterMethodChannel(name: "keyboard_locale", binaryMessenger: registrar.messenger())
     registrar.addMethodCallDelegate(instance, channel: channel)
-    let events = FlutterEventChannel(name: "keyboard_language/changes", binaryMessenger: registrar.messenger())
+    let events = FlutterEventChannel(name: "keyboard_locale/changes", binaryMessenger: registrar.messenger())
     events.setStreamHandler(instance)
     TextInputModeOverride.install()
     let center = NotificationCenter.default

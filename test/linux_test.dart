@@ -2,9 +2,9 @@
 library;
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:keyboard_language/keyboard_language.dart' hide KeyboardLanguageLinux;
-import 'package:keyboard_language/src/linux.dart';
-import 'package:keyboard_language/src/linux_sources.dart';
+import 'package:keyboard_locale/keyboard_locale.dart' hide KeyboardLanguageLinux;
+import 'package:keyboard_locale/src/linux.dart';
+import 'package:keyboard_locale/src/linux_sources.dart';
 
 /// A fake shell: maps "cmd args" to output; anything else fails.
 class FakeShell {

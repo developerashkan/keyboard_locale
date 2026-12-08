@@ -2,7 +2,7 @@ import 'dart:ui';
 
 import 'package:flutter/painting.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:keyboard_language/keyboard_language.dart';
+import 'package:keyboard_locale/keyboard_locale.dart';
 
 void main() {
   group('normalizeLanguageTag', () {

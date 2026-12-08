@@ -1,1 +1,1 @@
-rootProject.name = "keyboard_language"
+rootProject.name = "keyboard_locale"

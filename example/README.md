@@ -1,6 +1,6 @@
-# keyboard_language_example
+# keyboard_locale_example
 
-Demonstrates how to use the keyboard_language plugin.
+Demonstrates how to use the keyboard_locale plugin.
 
 ## Getting Started
 

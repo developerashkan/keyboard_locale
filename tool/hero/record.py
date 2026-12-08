@@ -20,7 +20,7 @@ from pathlib import Path
 from PIL import ImageGrab
 
 ROOT = Path(__file__).resolve().parents[2]
-EXE = ROOT / "example/build/windows/x64/runner/Release/keyboard_language_example.exe"
+EXE = ROOT / "example/build/windows/x64/runner/Release/keyboard_locale_example.exe"
 W, H = 720, 720
 
 user32 = ctypes.WinDLL("user32", use_last_error=True)
@@ -80,7 +80,7 @@ def click(x, y):
 
 def find_window():
     for _ in range(100):
-        hwnd = user32.FindWindowW(None, "keyboard_language_example")
+        hwnd = user32.FindWindowW(None, "keyboard_locale_example")
         if hwnd:
             return hwnd
         time.sleep(0.2)

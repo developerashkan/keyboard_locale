@@ -1,4 +1,4 @@
-group = "io.github.developerashkan.keyboard_language"
+group = "io.github.developerashkan.keyboard_locale"
 version = "1.0-SNAPSHOT"
 
 buildscript {
@@ -24,7 +24,7 @@ plugins {
 }
 
 android {
-    namespace = "io.github.developerashkan.keyboard_language"
+    namespace = "io.github.developerashkan.keyboard_locale"
 
     compileSdk = 36
 

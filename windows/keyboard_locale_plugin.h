@@ -1,5 +1,5 @@
-#ifndef FLUTTER_PLUGIN_KEYBOARD_LANGUAGE_PLUGIN_H_
-#define FLUTTER_PLUGIN_KEYBOARD_LANGUAGE_PLUGIN_H_
+#ifndef FLUTTER_PLUGIN_KEYBOARD_LOCALE_PLUGIN_H_
+#define FLUTTER_PLUGIN_KEYBOARD_LOCALE_PLUGIN_H_
 
 #include <windows.h>
 
@@ -12,19 +12,19 @@
 #include <optional>
 #include <string>
 
-namespace keyboard_language {
+namespace keyboard_locale {
 
 // Reads, lists and activates keyboard layouts (HKLs) with the Win32 keyboard
 // layout API, and reports WM_INPUTLANGCHANGE to Dart.
-class KeyboardLanguagePlugin : public flutter::Plugin {
+class KeyboardLocalePlugin : public flutter::Plugin {
  public:
   static void RegisterWithRegistrar(flutter::PluginRegistrarWindows* registrar);
 
-  explicit KeyboardLanguagePlugin(flutter::PluginRegistrarWindows* registrar);
-  virtual ~KeyboardLanguagePlugin();
+  explicit KeyboardLocalePlugin(flutter::PluginRegistrarWindows* registrar);
+  virtual ~KeyboardLocalePlugin();
 
-  KeyboardLanguagePlugin(const KeyboardLanguagePlugin&) = delete;
-  KeyboardLanguagePlugin& operator=(const KeyboardLanguagePlugin&) = delete;
+  KeyboardLocalePlugin(const KeyboardLocalePlugin&) = delete;
+  KeyboardLocalePlugin& operator=(const KeyboardLocalePlugin&) = delete;
 
   void HandleMethodCall(const flutter::MethodCall<flutter::EncodableValue>& method_call,
                         std::unique_ptr<flutter::MethodResult<flutter::EncodableValue>> result);
@@ -44,6 +44,6 @@ class KeyboardLanguagePlugin : public flutter::Plugin {
   HKL previous_layout_ = nullptr;
 };
 
-}  // namespace keyboard_language
+}  // namespace keyboard_locale
 
-#endif  // FLUTTER_PLUGIN_KEYBOARD_LANGUAGE_PLUGIN_H_
+#endif  // FLUTTER_PLUGIN_KEYBOARD_LOCALE_PLUGIN_H_

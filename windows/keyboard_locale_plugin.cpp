@@ -1,4 +1,4 @@
-#include "keyboard_language_plugin.h"
+#include "keyboard_locale_plugin.h"
 
 // This must be included before many other Windows headers.
 #include <windows.h>
@@ -12,7 +12,7 @@
 #include <string>
 #include <vector>
 
-namespace keyboard_language {
+namespace keyboard_locale {
 
 namespace {
 
@@ -70,14 +70,14 @@ std::vector<HKL> InstalledLayouts() {
 }  // namespace
 
 // static
-void KeyboardLanguagePlugin::RegisterWithRegistrar(flutter::PluginRegistrarWindows* registrar) {
+void KeyboardLocalePlugin::RegisterWithRegistrar(flutter::PluginRegistrarWindows* registrar) {
   auto channel = std::make_unique<flutter::MethodChannel<EncodableValue>>(
-      registrar->messenger(), "keyboard_language", &flutter::StandardMethodCodec::GetInstance());
+      registrar->messenger(), "keyboard_locale", &flutter::StandardMethodCodec::GetInstance());
   auto events = std::make_unique<flutter::EventChannel<EncodableValue>>(
-      registrar->messenger(), "keyboard_language/changes", &flutter::StandardMethodCodec::GetInstance());
+      registrar->messenger(), "keyboard_locale/changes", &flutter::StandardMethodCodec::GetInstance());
 
-  auto plugin = std::make_unique<KeyboardLanguagePlugin>(registrar);
-  KeyboardLanguagePlugin* plugin_pointer = plugin.get();
+  auto plugin = std::make_unique<KeyboardLocalePlugin>(registrar);
+  KeyboardLocalePlugin* plugin_pointer = plugin.get();
 
   channel->SetMethodCallHandler([plugin_pointer](const auto& call, auto result) {
     plugin_pointer->HandleMethodCall(call, std::move(result));
@@ -102,7 +102,7 @@ void KeyboardLanguagePlugin::RegisterWithRegistrar(flutter::PluginRegistrarWindo
   registrar->AddPlugin(std::move(plugin));
 }
 
-KeyboardLanguagePlugin::KeyboardLanguagePlugin(flutter::PluginRegistrarWindows* registrar)
+KeyboardLocalePlugin::KeyboardLocalePlugin(flutter::PluginRegistrarWindows* registrar)
     : registrar_(registrar) {
   window_proc_id_ = registrar_->RegisterTopLevelWindowProcDelegate(
       [this](HWND hwnd, UINT message, WPARAM wparam, LPARAM lparam) {
@@ -110,23 +110,23 @@ KeyboardLanguagePlugin::KeyboardLanguagePlugin(flutter::PluginRegistrarWindows* 
       });
 }
 
-KeyboardLanguagePlugin::~KeyboardLanguagePlugin() {
+KeyboardLocalePlugin::~KeyboardLocalePlugin() {
   registrar_->UnregisterTopLevelWindowProcDelegate(window_proc_id_);
 }
 
-std::optional<LRESULT> KeyboardLanguagePlugin::HandleWindowProc(HWND hwnd, UINT message, WPARAM wparam,
+std::optional<LRESULT> KeyboardLocalePlugin::HandleWindowProc(HWND hwnd, UINT message, WPARAM wparam,
                                                                 LPARAM lparam) {
   if (message == WM_INPUTLANGCHANGE || message == WM_ACTIVATEAPP) EmitIfChanged();
   return std::nullopt;
 }
 
-void KeyboardLanguagePlugin::SetSink(std::unique_ptr<flutter::EventSink<EncodableValue>> sink) {
+void KeyboardLocalePlugin::SetSink(std::unique_ptr<flutter::EventSink<EncodableValue>> sink) {
   sink_ = std::move(sink);
   last_sent_.reset();
   if (sink_) EmitIfChanged();
 }
 
-void KeyboardLanguagePlugin::EmitIfChanged() {
+void KeyboardLocalePlugin::EmitIfChanged() {
   if (!sink_) return;
   HKL now = GetKeyboardLayout(0);
   std::string id = HklId(now);
@@ -135,7 +135,7 @@ void KeyboardLanguagePlugin::EmitIfChanged() {
   sink_->Success(LayoutValue(now));
 }
 
-void KeyboardLanguagePlugin::HandleMethodCall(const flutter::MethodCall<EncodableValue>& method_call,
+void KeyboardLocalePlugin::HandleMethodCall(const flutter::MethodCall<EncodableValue>& method_call,
                                               std::unique_ptr<flutter::MethodResult<EncodableValue>> result) {
   const std::string& method = method_call.method_name();
   if (method == "current") {
@@ -190,4 +190,4 @@ void KeyboardLanguagePlugin::HandleMethodCall(const flutter::MethodCall<Encodabl
   }
 }
 
-}  // namespace keyboard_language
+}  // namespace keyboard_locale

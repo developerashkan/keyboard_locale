@@ -1,5 +1,5 @@
-name: keyboard_language_example
-description: "Demonstrates the keyboard_language plugin: a bilingual form."
+name: keyboard_locale_example
+description: "Demonstrates the keyboard_locale plugin: a bilingual form."
 publish_to: 'none'
 
 environment:
@@ -8,7 +8,7 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
-  keyboard_language:
+  keyboard_locale:
     path: ../
 
 dev_dependencies:

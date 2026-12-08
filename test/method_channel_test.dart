@@ -1,6 +1,6 @@
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:keyboard_language/keyboard_language.dart';
+import 'package:keyboard_locale/keyboard_locale.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -57,11 +57,11 @@ void main() {
 
   test('changes decode events', () async {
     const codec = StandardMethodCodec();
-    messenger.setMockMessageHandler('keyboard_language/changes', (message) async {
+    messenger.setMockMessageHandler('keyboard_locale/changes', (message) async {
       final call = codec.decodeMethodCall(message);
       if (call.method == 'listen') {
         await messenger.handlePlatformMessage(
-          'keyboard_language/changes',
+          'keyboard_locale/changes',
           codec.encodeSuccessEnvelope({'tag': 'ar', 'name': 'Arabic', 'id': 'a'}),
           (_) {},
         );
@@ -70,6 +70,6 @@ void main() {
     });
     final first = await MethodChannelKeyboardLanguage().changes().first;
     expect(first?.languageTag, 'ar');
-    messenger.setMockMessageHandler('keyboard_language/changes', null);
+    messenger.setMockMessageHandler('keyboard_locale/changes', null);
   });
 }
