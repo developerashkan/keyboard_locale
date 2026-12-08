@@ -6,7 +6,6 @@
 import 'dart:io';
 
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
 import 'package:keyboard_locale/keyboard_locale.dart';
@@ -40,6 +39,11 @@ void main() {
   testWidgets('reads the current keyboard and the enabled ones', (
     tester,
   ) async {
+    if (!kIsWeb && (Platform.isIOS || Platform.isAndroid)) {
+      // Mobile keyboards report their language once they have been shown,
+      // and Gboard registers its languages on first use.
+      await _focusPlainField(tester);
+    }
     final available = await KeyboardLanguage.available();
     final current = await KeyboardLanguage.current;
     debugPrint('current: $current');
@@ -50,6 +54,7 @@ void main() {
       expect(available.map((l) => l.id), contains(current!.id));
     }
     if (!kIsWeb && (Platform.isIOS || Platform.isAndroid)) {
+      expect(current, isNotNull);
       expect(available, isNotEmpty);
     }
     for (final l in available) {
@@ -114,10 +119,11 @@ void main() {
         markTestSkipped('no $target keyboard, or this platform cannot switch');
         return;
       }
+      // The keyboard of a field without a language: the user's own.
+      await _focusPlainField(tester);
       final before = await KeyboardLanguage.current;
+      debugPrint('plain field, keyboard: $before');
 
-      await tester.pumpWidget(const ExampleApp());
-      await tester.pumpAndSettle();
       final field = find.byKey(Key('field-${match.languageCode}'));
       expect(
         field,
@@ -131,15 +137,26 @@ void main() {
       debugPrint('focused ${match.languageCode} field, keyboard: $during');
       expect(during?.languageCode, match.languageCode);
 
-      FocusManager.instance.primaryFocus?.unfocus();
+      // Back to the plain field: the user's keyboard must come back.
+      await tester.tap(find.byKey(const Key('field-auto')));
+      await _settle(tester);
       await _settle(tester);
       final after = await KeyboardLanguage.current;
-      debugPrint('after blur, keyboard: $after');
+      debugPrint('back in the plain field, keyboard: $after');
+      expect(after?.languageCode, before?.languageCode);
       if (caps.switching == KeyboardSwitching.system) {
         expect(after?.id, before?.id);
       }
     },
   );
+}
+
+Future<void> _focusPlainField(WidgetTester tester) async {
+  await tester.pumpWidget(const ExampleApp());
+  await tester.pumpAndSettle();
+  await tester.tap(find.byKey(const Key('field-auto')));
+  await _settle(tester);
+  await _settle(tester);
 }
 
 // Lets native focus, the keyboard and the platform channels catch up.

@@ -50,6 +50,7 @@ class KeyboardLanguageLinux extends KeyboardLanguagePlatform {
   Future<String>? _backend;
   String? _previousEngine;
   StreamController<InputLanguage?>? _controller;
+  Future<void> Function()? _check;
 
   Future<String> _detect() => _backend ??= () async {
     final sources = await _runCommand('gsettings', ['get', 'org.gnome.desktop.input-sources', 'sources']);
@@ -100,6 +101,7 @@ class KeyboardLanguageLinux extends KeyboardLanguagePlatform {
         }
       }
 
+      _check = tick;
       ctrl = StreamController<InputLanguage?>.broadcast(
         onListen: () {
           first = true;
@@ -132,12 +134,19 @@ class KeyboardLanguageLinux extends KeyboardLanguagePlatform {
     }
   }
 
+  // Reports a switch made from code at once instead of at the next poll.
+  Future<void> _checkNow() async {
+    if (_controller?.hasListener ?? false) await _check?.call();
+  }
+
   @override
   Future<bool> select(InputLanguage language) async {
     if (await _detect() != 'ibus' || language.id == null) return false;
     _previousEngine ??= await _runCommand('ibus', ['engine']);
     if (await _runCommand('ibus', ['engine', language.id!]) == null) return false;
-    return await _runCommand('ibus', ['engine']) == language.id;
+    final switched = await _runCommand('ibus', ['engine']) == language.id;
+    await _checkNow();
+    return switched;
   }
 
   @override
@@ -146,6 +155,7 @@ class KeyboardLanguageLinux extends KeyboardLanguagePlatform {
     _previousEngine = null;
     if (previous != null && previous.isNotEmpty && await _detect() == 'ibus') {
       await _runCommand('ibus', ['engine', previous]);
+      await _checkNow();
     }
   }
 

@@ -15,6 +15,10 @@ public class KeyboardLocalePlugin: NSObject, FlutterPlugin, FlutterStreamHandler
   /// The language last sent to Dart; nil before the first event.
   private var lastKey: String?
   private var lastKnown: UITextInputMode?
+  /// The user's keyboard before the first `select`, restored by `reset`.
+  private var previousMode: UITextInputMode?
+  /// True while `reset` is waiting for UIKit to show `previousMode`.
+  private var restoring = false
 
   public static func register(with registrar: FlutterPluginRegistrar) {
     let instance = KeyboardLocalePlugin()
@@ -47,14 +51,26 @@ public class KeyboardLocalePlugin: NSObject, FlutterPlugin, FlutterStreamHandler
         result(false)
         return
       }
+      if previousMode == nil && (TextInputModeOverride.preferred == nil || restoring) {
+        previousMode = restoring ? TextInputModeOverride.preferred : realMode()
+      }
+      restoring = false
       TextInputModeOverride.preferred = mode
       reloadFlutterTextInput()
       result(true)
     case "reset":
-      if TextInputModeOverride.preferred != nil {
+      // UIKit keeps the last keyboard as the current one, so clearing the
+      // override alone would leave the user in the requested language. Ask
+      // for the keyboard they had before, until UIKit has switched back.
+      if let previous = previousMode, previous.primaryLanguage != realMode()?.primaryLanguage {
+        TextInputModeOverride.preferred = previous
+        restoring = true
+      } else {
         TextInputModeOverride.preferred = nil
-        reloadFlutterTextInput()
+        restoring = false
       }
+      previousMode = nil
+      reloadFlutterTextInput()
       result(nil)
     case "capabilities":
       result([
@@ -104,6 +120,14 @@ public class KeyboardLocalePlugin: NSObject, FlutterPlugin, FlutterStreamHandler
   }
 
   @objc private func inputModeChanged() {
+    if restoring {
+      if let real = realMode(), real.primaryLanguage == TextInputModeOverride.preferred?.primaryLanguage {
+        TextInputModeOverride.preferred = nil
+        restoring = false
+      }
+      emitIfChanged()
+      return
+    }
     // A switch with the globe key wins over the requested language until the
     // field is focused again.
     if let preferred = TextInputModeOverride.preferred, let real = realMode(),
