@@ -102,7 +102,7 @@ Only keyboards the user has enabled can be selected. No platform lets an app ins
 ## Limitations
 
 - **iOS:** the language is known only once a text field has had focus. The switch applies to Flutter text fields, not to platform views such as a WebView.
-- **Android:** the system doesn't announce subtype changes, so they are found by watching the input method settings, with a one-second check as a backstop. Some keyboards report one subtype for all their languages; then the language can't be told apart.
+- **Android:** the system doesn't announce subtype changes, so they are found by watching the input method settings, with a one-second check as a backstop. Some keyboards report one subtype for all their languages; then the language can't be told apart. A keyboard that has never been set up (Gboard on a fresh emulator, for example) reports no language at all.
 - **Linux:** GNOME, Fcitx and KDE without IBus can't be switched from an app. Changes are polled.
 - **Web:** no browser API exists. `KeyboardLanguageDirectionality` keeps the ambient direction there; if you need direction on the web, decide it from the text, for example with `Bidi.detectRtlDirectionality` from `package:intl`.
 

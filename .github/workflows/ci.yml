@@ -139,7 +139,9 @@ jobs:
       - uses: reactivecircus/android-emulator-runner@v2
         with:
           api-level: 34
-          target: google_apis
+          # The AOSP image's keyboard declares its languages. Gboard on a
+          # fresh google_apis image has none until it has been set up.
+          target: default
           arch: x86_64
           disable-animations: true
           working-directory: example
@@ -148,6 +150,7 @@ jobs:
             adb shell settings get secure default_input_method || true
             adb shell dumpsys input_method | grep -iE "mCurMethodId|mCurrentSubtype|InputMethodInfo|Subtype" | head -20 || true
             flutter test integration_test -d emulator-5554
+            adb shell dumpsys input_method | grep -iE "mCurMethodId|Subtype" | head -20 || true
 
   web:
     name: Web build
