@@ -91,103 +91,107 @@ class _FormPageState extends State<FormPage> {
         child: Center(
           child: ConstrainedBox(
             constraints: const BoxConstraints(maxWidth: 640),
-            child: ListView(
+            child: SingleChildScrollView(
               padding: const EdgeInsets.fromLTRB(
                 Space.lg,
                 Space.xxl,
                 Space.lg,
                 Space.xxl,
               ),
-              children: [
-                Text('keyboard_locale', style: theme.textTheme.labelSmall),
-                const SizedBox(height: Space.xs),
-                Text(
-                  'Each field types in its own language.',
-                  style: theme.textTheme.headlineMedium,
-                ),
-                const SizedBox(height: Space.sm),
-                Text(
-                  'Tap a field and the keyboard switches to its language. Leave it and your own keyboard comes back.',
-                  style: theme.textTheme.bodyLarge,
-                ),
-                const SizedBox(height: Space.lg),
-                const LiveLanguage(),
-                const SizedBox(height: Space.xl),
-                for (final f in fields) ...[
-                  _Field(
-                    spec: f,
-                    result: _results[f.language],
-                    onRequest: (r) => setState(() => _results[f.language] = r),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Text('keyboard_locale', style: theme.textTheme.labelSmall),
+                  const SizedBox(height: Space.xs),
+                  Text(
+                    'Each field types in its own language.',
+                    style: theme.textTheme.headlineMedium,
                   ),
-                  const SizedBox(height: Space.md),
-                ],
-                _Label('Note, in whatever you type', 'follows keyboard'),
-                const SizedBox(height: Space.xs),
-                const KeyboardLanguageDirectionality(
-                  child: TextField(
-                    key: Key('field-auto'),
-                    maxLines: 2,
-                    decoration: InputDecoration(
-                      hintText: 'Right to left with an RTL keyboard',
+                  const SizedBox(height: Space.sm),
+                  Text(
+                    'Tap a field and the keyboard switches to its language. Leave it and your own keyboard comes back.',
+                    style: theme.textTheme.bodyLarge,
+                  ),
+                  const SizedBox(height: Space.lg),
+                  const LiveLanguage(),
+                  const SizedBox(height: Space.xl),
+                  for (final f in fields) ...[
+                    _Field(
+                      spec: f,
+                      result: _results[f.language],
+                      onRequest: (r) =>
+                          setState(() => _results[f.language] = r),
                     ),
-                  ),
-                ),
-                const SizedBox(height: Space.xxl),
-                _Section('Your keyboards'),
-                if (_available.isEmpty)
-                  Padding(
-                    padding: const EdgeInsets.symmetric(vertical: Space.sm),
-                    child: Text(
-                      _caps?.canListAvailable == false
-                          ? 'This platform does not list keyboards.'
-                          : 'None found.',
-                      style: theme.textTheme.bodyMedium,
-                    ),
-                  ),
-                for (final lang in _available)
-                  _Row(
-                    lead: lang.languageTag,
-                    text: lang.displayName ?? '',
-                    trailing: _caps?.switching == KeyboardSwitching.system
-                        ? TextButton(
-                            onPressed: () =>
-                                KeyboardLanguage.request(lang.languageTag),
-                            child: const Text('Use'),
-                          )
-                        : null,
-                  ),
-                const SizedBox(height: Space.xl),
-                _Section('What this platform can do'),
-                if (_caps case final caps?) ...[
-                  _Row(lead: 'read', text: caps.canRead ? 'Yes' : 'No'),
-                  _Row(lead: 'listen', text: caps.canListen ? 'Yes' : 'No'),
-                  _Row(
-                    lead: 'list',
-                    text: caps.canListAvailable ? 'Yes' : 'No',
-                  ),
-                  _Row(lead: 'switch', text: _switchingText(caps.switching)),
-                ],
-                const SizedBox(height: Space.xl),
-                _Section('Changes'),
-                if (_log.isEmpty)
-                  Padding(
-                    padding: const EdgeInsets.symmetric(vertical: Space.sm),
-                    child: Text(
-                      'Switch your keyboard to see a change here.',
-                      style: theme.textTheme.bodyMedium,
-                    ),
-                  ),
-                for (final line in _log)
-                  Padding(
-                    padding: const EdgeInsets.symmetric(vertical: 4),
-                    child: Text(
-                      line,
-                      style: theme.textTheme.labelSmall?.copyWith(
-                        color: tokens.mute,
+                    const SizedBox(height: Space.md),
+                  ],
+                  _Label('Note, in whatever you type', 'follows keyboard'),
+                  const SizedBox(height: Space.xs),
+                  const KeyboardLanguageDirectionality(
+                    child: TextField(
+                      key: Key('field-auto'),
+                      maxLines: 2,
+                      decoration: InputDecoration(
+                        hintText: 'Right to left with an RTL keyboard',
                       ),
                     ),
                   ),
-              ],
+                  const SizedBox(height: Space.xxl),
+                  _Section('Your keyboards'),
+                  if (_available.isEmpty)
+                    Padding(
+                      padding: const EdgeInsets.symmetric(vertical: Space.sm),
+                      child: Text(
+                        _caps?.canListAvailable == false
+                            ? 'This platform does not list keyboards.'
+                            : 'None found.',
+                        style: theme.textTheme.bodyMedium,
+                      ),
+                    ),
+                  for (final lang in _available)
+                    _Row(
+                      lead: lang.languageTag,
+                      text: lang.displayName ?? '',
+                      trailing: _caps?.switching == KeyboardSwitching.system
+                          ? TextButton(
+                              onPressed: () =>
+                                  KeyboardLanguage.request(lang.languageTag),
+                              child: const Text('Use'),
+                            )
+                          : null,
+                    ),
+                  const SizedBox(height: Space.xl),
+                  _Section('What this platform can do'),
+                  if (_caps case final caps?) ...[
+                    _Row(lead: 'read', text: caps.canRead ? 'Yes' : 'No'),
+                    _Row(lead: 'listen', text: caps.canListen ? 'Yes' : 'No'),
+                    _Row(
+                      lead: 'list',
+                      text: caps.canListAvailable ? 'Yes' : 'No',
+                    ),
+                    _Row(lead: 'switch', text: _switchingText(caps.switching)),
+                  ],
+                  const SizedBox(height: Space.xl),
+                  _Section('Changes'),
+                  if (_log.isEmpty)
+                    Padding(
+                      padding: const EdgeInsets.symmetric(vertical: Space.sm),
+                      child: Text(
+                        'Switch your keyboard to see a change here.',
+                        style: theme.textTheme.bodyMedium,
+                      ),
+                    ),
+                  for (final line in _log)
+                    Padding(
+                      padding: const EdgeInsets.symmetric(vertical: 4),
+                      child: Text(
+                        line,
+                        style: theme.textTheme.labelSmall?.copyWith(
+                          color: tokens.mute,
+                        ),
+                      ),
+                    ),
+                ],
+              ),
             ),
           ),
         ),

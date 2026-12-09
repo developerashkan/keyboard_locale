@@ -131,6 +131,8 @@ void main() {
         reason: 'the example has a ${match.languageCode} field',
       );
 
+      await tester.ensureVisible(field);
+      await tester.pumpAndSettle();
       await tester.tap(field);
       await _settle(tester);
       final during = await KeyboardLanguage.current;
@@ -138,7 +140,7 @@ void main() {
       expect(during?.languageCode, match.languageCode);
 
       // Back to the plain field: the user's keyboard must come back.
-      await tester.tap(find.byKey(const Key('field-auto')));
+      await _tapPlainField(tester);
       await _settle(tester);
       await _settle(tester);
       final after = await KeyboardLanguage.current;
@@ -151,10 +153,18 @@ void main() {
   );
 }
 
+// The note field is below the fold on a phone; scroll to it first.
+Future<void> _tapPlainField(WidgetTester tester) async {
+  final field = find.byKey(const Key('field-auto'));
+  await tester.ensureVisible(field);
+  await tester.pumpAndSettle();
+  await tester.tap(field);
+}
+
 Future<void> _focusPlainField(WidgetTester tester) async {
   await tester.pumpWidget(const ExampleApp());
   await tester.pumpAndSettle();
-  await tester.tap(find.byKey(const Key('field-auto')));
+  await _tapPlainField(tester);
   await _settle(tester);
   await _settle(tester);
 }
